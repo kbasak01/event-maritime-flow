@@ -1,0 +1,50 @@
+{
+ "split": "mvsec_train",
+ "dataset": "mvsec",
+ "sequence": "outdoor_day2",
+ "camera": "left",
+ "clock": "absolute us, round(unix_s*1e6)",
+ "gt_span_us": [
+  1506119819827594,
+  1506120429802729
+ ],
+ "seed": 20261008,
+ "rule": "GT span minus [tune_start - 30 s, tune_end + 30 s); windows must lie fully inside one range",
+ "ranges_us": [
+  [
+   1506119819827594,
+   1506119829827594
+  ],
+  [
+   1506119949827594,
+   1506120429802729
+  ]
+ ],
+ "ranges_s_from_first_aps": [
+  [
+   43.455,
+   53.455
+  ],
+  [
+   173.455,
+   653.43
+  ]
+ ],
+ "aps": [
+  {
+   "aps_first": 1901,
+   "aps_last": 2338,
+   "n_frames": 438,
+   "n_windows_dt1": 437,
+   "n_windows_dt4": 434
+  },
+  {
+   "aps_first": 7588,
+   "aps_last": 28582,
+   "n_frames": 20995,
+   "n_windows_dt1": 20994,
+   "n_windows_dt4": 20991
+  }
+ ],
+ "excluded_gap_us": 30000000
+}

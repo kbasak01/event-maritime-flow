@@ -1,0 +1,18 @@
+data/
+external/
+runs/
+*.h5
+*.hdf5
+*.npz
+*.onnx
+*.pt
+configs/paths.local.yaml
+# per-unit evaluation output; the summaries are committed
+results/eval/*/
+results/eval_maritime/*/
+results/baselines/*/
+results/fidelity/figures/
+__pycache__/
+*.egg-info/
+.venv/
+.ruff_cache/

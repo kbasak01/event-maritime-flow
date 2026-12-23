@@ -1,0 +1,12 @@
+{
+ "split": "smd_test",
+ "dataset": "smd",
+ "subset": "VIS_Onboard",
+ "rule": "by video: numpy default_rng(20261008).permutation over the sorted VIS_Onboard AVIs; first 3 -> smd_test, rest -> smd_train",
+ "seed": 20261008,
+ "videos": [
+  "MVI_0789_VIS_OB",
+  "MVI_0790_VIS_OB",
+  "MVI_0799_VIS_OB"
+ ]
+}

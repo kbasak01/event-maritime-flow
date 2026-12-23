@@ -1,0 +1,19 @@
+# Copy to configs/paths.local.yaml and replace /path/to/event-maritime-flow.
+mvsec:
+  root: /path/to/event-maritime-flow/data/mvsec/hdf5            # <scene>/<seq>_data.hdf5
+  gt_flow: /path/to/event-maritime-flow/data/mvsec/gt_flow      # <scene>/<seq>_gt_flow_dist.npz
+dsec:
+  root: /path/to/event-maritime-flow/data/dsec
+smd:
+  onboard: /path/to/event-maritime-flow/data/smd/VIS_Onboard
+lars:
+  root: /path/to/event-maritime-flow/data/lars                  # {train,val}/{images,images_seq,...}
+v2e:
+  repo: /path/to/event-maritime-flow/external/v2e
+  python: /path/to/event-maritime-flow/external/venvs/v2e/bin/python
+checkpoints:
+  eraft_dsec: /path/to/event-maritime-flow/data/eraft/checkpoints/dsec.tar
+  eraft_mvsec20: /path/to/event-maritime-flow/data/eraft/checkpoints/mvsec_20.tar
+outputs:
+  events: /path/to/event-maritime-flow/data/converted           # converted and synthetic events
+  runs: /path/to/event-maritime-flow/runs

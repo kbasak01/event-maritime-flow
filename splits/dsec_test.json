@@ -1,0 +1,18 @@
+{
+ "split": "dsec_test",
+ "dataset": "dsec",
+ "sequences": [
+  {
+   "sequence": "thun_00_a",
+   "flow_png_count": 41
+  },
+  {
+   "sequence": "zurich_city_02_a",
+   "flow_png_count": 64
+  },
+  {
+   "sequence": "zurich_city_11_a",
+   "flow_png_count": 231
+  }
+ ]
+}

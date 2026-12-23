@@ -1,0 +1,42 @@
+{
+ "split": "mvsec_tune",
+ "dataset": "mvsec",
+ "sequence": "outdoor_day2",
+ "camera": "left",
+ "clock": "absolute us, round(unix_s*1e6)",
+ "gt_span_us": [
+  1506119819827594,
+  1506120429802729
+ ],
+ "seed": 20261008,
+ "rule": "one contiguous 60 s slice, start drawn uniformly on a 1 s grid inside the GT span with numpy default_rng(20261008); redrawn while the median over 1 Hz-sampled GT fields of the per-field median |GT| < 0.1 px",
+ "ranges_us": [
+  [
+   1506119859827594,
+   1506119919827594
+  ]
+ ],
+ "ranges_s_from_first_aps": [
+  [
+   83.455,
+   143.455
+  ]
+ ],
+ "aps": [
+  {
+   "aps_first": 3651,
+   "aps_last": 6275,
+   "n_frames": 2625,
+   "n_windows_dt1": 2624,
+   "n_windows_dt4": 2621
+  }
+ ],
+ "draws": [
+  {
+   "grid_index": 40,
+   "t_start_us": 1506119859827594,
+   "median_gt_px": 0.6847,
+   "rejected_static": false
+  }
+ ]
+}
