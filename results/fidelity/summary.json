@@ -1,0 +1,144 @@
+{
+ "kind": "v2e_fidelity_summary",
+ "tier": "T2",
+ "groups": [
+  {
+   "group": "tune_outdoor_day2",
+   "n_windows": 2614,
+   "events_per_s": {
+    "real": 605078.0109327884,
+    "v2e": 557125.4265022007
+   },
+   "events_per_s_ratio_v2e_over_real": 0.9207497486866792,
+   "on_fraction_mean": {
+    "real": 0.5251347456993715,
+    "v2e": 0.4975832532817199
+   },
+   "peak_lag_frames": 0.125,
+   "mean_w1_normalised": 0.4861759741192546,
+   "w1_normalised": {
+    "rate_per_window": 0.10187320842330387,
+    "on_fraction": 0.6874029948914415,
+    "pixel_rate": 0.07499584376818795,
+    "iei": 0.1847293525149819,
+    "autocorr": 0.3713154557494132,
+    "hot_fraction": 1.4967389893681993
+   }
+  },
+  {
+   "group": "test_indoor_flying1",
+   "n_windows": 2192,
+   "events_per_s": {
+    "real": 201455.2064238523,
+    "v2e": 558974.2545534859
+   },
+   "events_per_s_ratio_v2e_over_real": 2.7746825930992833,
+   "on_fraction_mean": {
+    "real": 0.7115075984928468,
+    "v2e": 0.49837339397298047
+   },
+   "peak_lag_frames": 0.125,
+   "mean_w1_normalised": 2.294015941445384,
+   "w1_normalised": {
+    "rate_per_window": 1.0909259819695973,
+    "on_fraction": 5.120505113198582,
+    "pixel_rate": 0.8322141947024924,
+    "iei": 1.0785159907335347,
+    "autocorr": 2.7651227738651976,
+    "hot_fraction": 2.8768115942028993
+   }
+  },
+  {
+   "group": "test_indoor_flying2",
+   "n_windows": 2651,
+   "events_per_s": {
+    "real": 296487.44978890807,
+    "v2e": 805802.3819010217
+   },
+   "events_per_s_ratio_v2e_over_real": 2.717829650039938,
+   "on_fraction_mean": {
+    "real": 0.7378091862158647,
+    "v2e": 0.49890866415384966
+   },
+   "peak_lag_frames": 0.125,
+   "mean_w1_normalised": 2.389344430003717,
+   "w1_normalised": {
+    "rate_per_window": 0.7768673377203582,
+    "on_fraction": 4.39335811405182,
+    "pixel_rate": 0.8192695571245852,
+    "iei": 1.251505162179331,
+    "autocorr": 2.166494980374776,
+    "hot_fraction": 4.92857142857143
+   }
+  },
+  {
+   "group": "test_indoor_flying3",
+   "n_windows": 2938,
+   "events_per_s": {
+    "real": 256421.48689652124,
+    "v2e": 742276.5757632396
+   },
+   "events_per_s_ratio_v2e_over_real": 2.8947518585397836,
+   "on_fraction_mean": {
+    "real": 0.7384301890646467,
+    "v2e": 0.5007212389970346
+   },
+   "peak_lag_frames": 0.125,
+   "mean_w1_normalised": 2.4898720672988297,
+   "w1_normalised": {
+    "rate_per_window": 0.9970771111687199,
+    "on_fraction": 4.840671942955554,
+    "pixel_rate": 0.8166464403488214,
+    "iei": 1.183021786425584,
+    "autocorr": 2.4243957680555908,
+    "hot_fraction": 4.677419354838709
+   }
+  },
+  {
+   "group": "test_outdoor_day1",
+   "n_windows": 797,
+   "events_per_s": {
+    "real": 383607.8203987358,
+    "v2e": 315211.8998853477
+   },
+   "events_per_s_ratio_v2e_over_real": 0.8217035292912044,
+   "on_fraction_mean": {
+    "real": 0.387501134999607,
+    "v2e": 0.5086944428437014
+   },
+   "peak_lag_frames": 0.375,
+   "mean_w1_normalised": 1.4666079974861184,
+   "w1_normalised": {
+    "rate_per_window": 0.45415074282954154,
+    "on_fraction": 3.295336655932034,
+    "pixel_rate": 0.2225802309784365,
+    "iei": 0.21149366615242732,
+    "autocorr": 0.35894383188141477,
+    "hot_fraction": 4.257142857142857
+   }
+  },
+  {
+   "group": "train_cal",
+   "n_windows": 10452,
+   "events_per_s": {
+    "real": 738233.9312176818,
+    "v2e": 642542.9437727572
+   },
+   "events_per_s_ratio_v2e_over_real": 0.870378502804542,
+   "on_fraction_mean": {
+    "real": 0.44694040607581326,
+    "v2e": 0.4987948341398594
+   },
+   "peak_lag_frames": 0.125,
+   "mean_w1_normalised": 0.48221292593002046,
+   "w1_normalised": {
+    "rate_per_window": 0.09094474808959217,
+    "on_fraction": 0.7548789209611189,
+    "pixel_rate": 0.07395394291396613,
+    "iei": 0.1962204020804983,
+    "autocorr": 0.4484223765415877,
+    "hot_fraction": 1.3288571649933596
+   }
+  }
+ ]
+}
