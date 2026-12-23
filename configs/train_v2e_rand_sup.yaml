@@ -1,0 +1,9 @@
+# v2e events with a randomised contrast threshold, MVSEC ground-truth flow.
+inherit: configs/evflow.yaml
+arm: v2e_rand_sup
+events:
+  train: rand
+  tune_select: v2e         # tune stream that selects the epoch
+  tune_log: [real]           # logged only
+loss: supervised
+selection: {split: mvsec_tune, metric: epe, mode: min, dt: 1}

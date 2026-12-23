@@ -1,0 +1,18 @@
+# v2e events from SMD and LaRS video, contrast loss.
+inherit: configs/evflow.yaml
+arm: maritime_selfsup
+events:
+  train: maritime
+  tune_select: v2e         # tune stream that selects the epoch
+  tune_log: [real]         # logged only
+loss: cm
+selection: {split: mvsec_tune, metric: fwl, mode: max, dt: 1}
+maritime:
+  corpora: [smd_train, lars_train]
+  warmup_windows: 2         # first windows of each unit dropped
+  tune_dts: [1]
+train:
+  dts: [1]
+  dt_fractions: {1: 1.0}
+losses:
+  cm: {min_count: 0.01}

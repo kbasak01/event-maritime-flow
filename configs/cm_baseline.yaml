@@ -1,0 +1,20 @@
+# Contrast-maximisation baseline (src/evflow/models/cm_baseline.py).
+base:
+  sigmas: [3.0, 1.5, 1.0]        # Gaussian blur of the IWE, coarse to fine (px)
+  iters_global: 60               # stage 1: one global translation
+  iters_tiles: 90                # stage 2: tile vectors
+  lr: 0.3                        # Adam, px per step
+  t_refs: [0.0, 0.5, 1.0]
+  max_events: 200000
+  pad_px: 64
+grid:                            # searched by scripts/tune_cm_baseline.py
+  tile_px: [32, 64, 128]
+  tv_weight: [0.01, 0.03, 0.1]
+tune:
+  split: mvsec_tune
+  sequence: outdoor_day2
+  dt: 1
+  n_windows: 200
+  region: center_256_no_hood
+  objective: epe
+  tie_break: [epe, fwl_desc]

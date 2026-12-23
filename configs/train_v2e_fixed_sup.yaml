@@ -1,0 +1,9 @@
+# v2e events with the calibrated contrast threshold, MVSEC ground-truth flow.
+inherit: configs/evflow.yaml
+arm: v2e_fixed_sup
+events:
+  train: train_cal
+  tune_select: v2e         # tune stream that selects the epoch
+  tune_log: [real]           # logged only
+loss: supervised
+selection: {split: mvsec_tune, metric: epe, mode: min, dt: 1}

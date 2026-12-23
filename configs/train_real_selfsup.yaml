@@ -1,0 +1,11 @@
+# Real events, contrast loss, no ground truth.
+inherit: configs/evflow.yaml
+arm: real_selfsup
+events:
+  train: real
+  tune_select: real         # tune stream that selects the epoch
+  tune_log: []           # logged only
+loss: cm
+selection: {split: mvsec_tune, metric: fwl, mode: max, dt: 1}
+losses:
+  cm: {smoothness_weight: 0.5}

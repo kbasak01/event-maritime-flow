@@ -1,0 +1,13 @@
+# E-RAFT (uzh-rpg/E-RAFT) as an external reference, inference only.
+iters: 12
+num_bins: 15
+checkpoints:                 # keys of `checkpoints` in configs/paths.local.yaml
+  eraft_dsec:
+    key: eraft_dsec
+    sha256: 82dc19a46f7a3b21121be7e99079ff6a6d14b1525ca74264be86ca93285bae49
+  eraft_mvsec20:
+    key: eraft_mvsec20
+    sha256: d9845c0b85a1e5b2d5b664f27706e9a86270afcff42cb16457aeb9c2cbdb9ba2
+mvsec_input_crop: center_256 # as E-RAFT's MVSEC loader
+dsec:
+  delta_t_ms: 100            # volumes [t-100ms, t) and [t, t+100ms)

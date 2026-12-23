@@ -1,0 +1,9 @@
+# Real events, MVSEC ground-truth flow.
+inherit: configs/evflow.yaml
+arm: real_sup
+events:
+  train: real
+  tune_select: real         # tune stream that selects the epoch
+  tune_log: []           # logged only
+loss: supervised
+selection: {split: mvsec_tune, metric: epe, mode: min, dt: 1}
