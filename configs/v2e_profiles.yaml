@@ -1,0 +1,61 @@
+# v2e arguments, read by src/evflow/sim/v2e_runner.py. A child profile (`base:`) replaces `size` and
+# updates `args`. A null value is a flag without a value.
+common:
+  - --no_preview
+  - --skip_video_output
+  - --overwrite
+
+lars:
+  assumed_fps: 30             # LaRS documents no frame rate
+
+profiles:
+  mvsec_grid:                 # starting point of the calibration grids
+    size: [--dvs346]
+    args:
+      --auto_timestamp_resolution: "True"
+      --timestamp_resolution: "0.00075"
+      --pos_thres: "0.2"
+      --neg_thres: "0.2"
+      --sigma_thres: "0.03"
+      --cutoff_hz: "60"
+      --shot_noise_rate_hz: "0"
+      --leak_rate_hz: "0"
+      --refractory_period: "0.0005"
+      --batch_size: "8"       # SuperSloMo batch, speed only
+
+  mvsec_cal:                  # best calibration cell
+    base: mvsec_grid
+    args: {--pos_thres: "0.6", --neg_thres: "0.6", --sigma_thres: "0.04", --cutoff_hz: "0.0", --shot_noise_rate_hz: "0.0"}
+
+  mvsec_rand:                 # contrast threshold randomised per clip
+    base: mvsec_cal
+    randomise:
+      thres_range: [0.4, 0.78]     # pos_thres = neg_thres, log-uniform
+      sigma_range: [0.02, 0.052]   # uniform
+      corpora: 4
+
+  maritime_640x360:
+    base: mvsec_cal
+    size: [--output_width, "640", --output_height, "360"]
+
+calibration_grid:             # src/evflow/sim/calibrate.py, on mvsec_tune
+  pos_neg_thres: [0.15, 0.2, 0.3, 0.4]
+  sigma_thres: [0.02, 0.04]
+  cutoff_hz: [0, 60]
+  shot_noise_rate_hz: [0, 1.0]
+  profile: mvsec_grid
+  seed: 1337
+  segments: {n: 3, n_frames: 175}   # 3 x 4 s, evenly spaced
+  warmup_frames: 10
+  block_ms: 500               # for per-pixel rate and hot-pixel fraction
+  rand_rule: {factor: 1.5, min_halfwidth: 0.3}
+  ncc_rule: {blur_sigma_px: 1.0}
+
+calibration_grid_timing:      # lowpass off: a 60 Hz cutoff delays the events by half a frame
+  base: calibration_grid
+  cell_prefix: t
+  pos_neg_thres: [0.4, 0.5, 0.6, 0.7]
+  sigma_thres: [0.02, 0.04]
+  cutoff_hz: [0]
+  shot_noise_rate_hz: [0, 1.0]
+  lag_rule: {max_abs_peak_lag_frames: 0.125}

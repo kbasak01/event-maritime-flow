@@ -1,0 +1,19 @@
+# v2e events from maritime video at 640x360 (src/evflow/sim/maritime_corpus.py).
+out_root: v2e/maritime          # under outputs.events in paths.local.yaml
+profile: maritime_640x360
+seed: 1337
+
+smd:                            # segments in seconds from the first frame
+  smd_train: {split: smd_train, start_s: 0.0, stop_s: 5.6}
+  smd_test:  {split: smd_test,  start_s: 0.0, stop_s: 10.0}
+
+lars:                           # every k-th clip of the split, k = n_clips // n
+  lars_train: {split: lars_train, n_clips: 110}
+  lars_eval:  {split: lars_eval,  n_clips: 40}
+
+# sea-clutter study: multipliers on the calibrated thresholds; training and evaluation use 1.0
+ct_variants: [0.67, 1.0, 1.5]
+
+trials:
+  smd: {split: smd_train, video_index: 0, start_s: 0.0, stop_s: 5.0}
+  lars: {split: lars_train, clip_index: 0, ct: 0.67}

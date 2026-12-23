@@ -1,0 +1,28 @@
+# v2e(APS) events for MVSEC (src/evflow/sim/corpus.py).
+out_root: v2e/mvsec            # under outputs.events in paths.local.yaml
+warmup_frames: 10              # first APS windows of a unit: v2e state settles
+max_unit_s: 60.0               # v2e keeps time in float32
+max_dt: 4
+
+cal:                           # one simulated sensor for tune, test and train_cal
+  profile: mvsec_cal
+  seed: 1337
+
+tune: {split: mvsec_tune}
+test: {split: mvsec_test}
+
+train:
+  split: mvsec_train
+  range_index: 1
+  n_clips: 4
+  clip_s: 60.0
+
+rand:                          # randomised contrast threshold, drawn per clip
+  profile: mvsec_rand
+  draw_seed: 20261008
+  seed_base: 2000              # emulator seed = seed_base + 100 * corpus + clip
+
+trials:                        # 5 s tests at the threshold extremes
+  split: mvsec_tune
+  n_frames: 220
+  extremes: [lo, hi]
