@@ -1,0 +1,31 @@
+# MVSEC evaluation protocol, after EV-FlowNet and E-RAFT.
+camera: left
+pixel_space: raw_distorted        # *_gt_flow_dist.npz and the events share the raw image
+
+regions:
+  center_256: {rows: [2, 258], cols: [45, 301]}          # EV-FlowNet central crop
+  center_256_no_hood: {rows: [2, 192], cols: [45, 301]}  # without the car hood
+
+sequences:
+  indoor_flying1: {windows: {rule: all_in_gt_span}, region: center_256}
+  indoor_flying2: {windows: {rule: all_in_gt_span}, region: center_256}
+  indoor_flying3: {windows: {rule: all_in_gt_span}, region: center_256}
+  outdoor_day1:
+    windows:
+      rule: time_range            # GT fields 4356-4705, the range E-RAFT uses
+      t_start_s: 1506118120.162041
+      t_end_s: 1506118137.667426
+      expected_n_windows: {dt1: 797, dt4: 794}
+    region: center_256_no_hood
+
+dt_frames: [1, 4]                 # window = [aps_ts[k], aps_ts[k+dt]]
+window_stride_frames: 1
+
+mask:
+  valid_gt: finite_and_nonzero
+  sparse_events_in_window: true   # pixel has at least one event in the window
+averaging: per_window_mean_then_mean_over_windows   # windows without valid pixels are skipped
+
+gt_interpolation: >-
+  EV-FlowNet propagation: a window shorter than its 20 Hz GT interval scales that field linearly;
+  a longer window carries pixels through successive fields with nearest-pixel lookup.
